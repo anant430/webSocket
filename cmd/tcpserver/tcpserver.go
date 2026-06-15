@@ -4,6 +4,8 @@ import (
 	"bufio"
 	"fmt"
 	"net"
+	"os"
+	"strings"
 )
 
 func handleConnection(conn net.Conn) {
@@ -11,16 +13,23 @@ func handleConnection(conn net.Conn) {
 	reader := bufio.NewReader(conn)
 	writer := bufio.NewWriter(conn)
 
-	fmt.Println("Connection accepted")
+	// fmt.Println("Connection accepted")
 
 	message, err := reader.ReadString('\n')
 	if err != nil {
 		fmt.Println("Error reading message:", err)
 		return
 	}
-	fmt.Println("Received message:", message)
+	message = strings.TrimSpace(message)
+	fmt.Println("client:", message)
 
-	writer.WriteString("Hello, client!\n")
+	// Send immediate response
+
+	reader1 := bufio.NewReader(os.Stdin)
+	fmt.Println("server:")
+	message1, _ := reader1.ReadString('\n')
+	message1 = strings.TrimSpace(message1)
+	writer.WriteString(message1 + "\n")
 	writer.Flush()
 }
 
